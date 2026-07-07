@@ -79,12 +79,22 @@ return [
     'pricing' => [
 
         'openai' => [
-            'gpt-4o' => ['input' => 2.50, 'output' => 10.00, 'cache_read' => 1.25],
-            'gpt-4o-mini' => ['input' => 0.15, 'output' => 0.60,  'cache_read' => 0.075],
-            'o3' => ['input' => 2.00, 'output' => 8.00],
-            'o4-mini' => ['input' => 1.10, 'output' => 4.40],
+            // GPT-5 generation
+            'gpt-5.5' => ['input' => 5.00, 'output' => 30.00, 'cache_read' => 0.50],
+            'gpt-5.4' => ['input' => 2.50, 'output' => 15.00, 'cache_read' => 0.25],
+            'gpt-5.4-mini' => ['input' => 0.75, 'output' => 4.50,  'cache_read' => 0.075],
+            'gpt-5.4-nano' => ['input' => 0.20, 'output' => 1.25,  'cache_read' => 0.02],
+            'gpt-5.3-codex' => ['input' => 1.75, 'output' => 14.00, 'cache_read' => 0.175],
+            // GPT-4.1 generation
             'gpt-4.1' => ['input' => 2.00, 'output' => 8.00,  'cache_read' => 0.50],
             'gpt-4.1-mini' => ['input' => 0.40, 'output' => 1.60,  'cache_read' => 0.10],
+            'gpt-4.1-nano' => ['input' => 0.10, 'output' => 0.40,  'cache_read' => 0.025],
+            // GPT-4o generation (legacy)
+            'gpt-4o' => ['input' => 2.50, 'output' => 10.00, 'cache_read' => 1.25],
+            'gpt-4o-mini' => ['input' => 0.15, 'output' => 0.60,  'cache_read' => 0.075],
+            // o-series reasoning
+            'o3' => ['input' => 2.00, 'output' => 8.00,  'cache_read' => 0.50],
+            'o4-mini' => ['input' => 1.10, 'output' => 4.40,  'cache_read' => 0.275],
         ],
 
         'anthropic' => [
