@@ -13,7 +13,7 @@ use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Events\FilteringToolCall;
 use WCFLabs\AiLedger\Listeners\RecordPromptingAgent;
 
-class LoggingCallTool extends CallTool
+final class LoggingCallTool extends CallTool
 {
     public function handle(JsonRpcRequest $request, ServerContext $context): Generator|JsonRpcResponse
     {

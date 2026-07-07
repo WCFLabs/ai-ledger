@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class DashboardController extends Controller
+final class DashboardController extends Controller
 {
     public function __construct(private readonly StorageDriver $driver) {}
 

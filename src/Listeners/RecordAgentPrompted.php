@@ -7,7 +7,7 @@ use WCFLabs\AiLedger\AiLedger;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Cost\CostCalculator;
 
-class RecordAgentPrompted
+final class RecordAgentPrompted
 {
     public function handle(AgentPrompted $event): void
     {

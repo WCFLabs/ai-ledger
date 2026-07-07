@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class InvocationController extends Controller
+final class InvocationController extends Controller
 {
     public function __construct(private readonly StorageDriver $driver) {}
 

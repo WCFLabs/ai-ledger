@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Drivers\DatabaseDriver;
 
-class MetricsController extends Controller
+final class MetricsController extends Controller
 {
     public function __construct(private readonly StorageDriver $driver) {}
 

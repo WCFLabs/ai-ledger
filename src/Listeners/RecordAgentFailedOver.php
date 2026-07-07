@@ -7,7 +7,7 @@ use Laravel\Ai\Events\ProviderFailedOver;
 use WCFLabs\AiLedger\AiLedger;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class RecordAgentFailedOver
+final class RecordAgentFailedOver
 {
     public function handle(ProviderFailedOver $event): void
     {

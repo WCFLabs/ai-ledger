@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Facade;
  *
  * @see \WCFLabs\AiLedger\AiLedger
  */
-class AiLedger extends Facade
+final class AiLedger extends Facade
 {
     protected static function getFacadeAccessor(): string
     {

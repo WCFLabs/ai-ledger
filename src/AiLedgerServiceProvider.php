@@ -32,7 +32,7 @@ use WCFLabs\AiLedger\Listeners\RecordPromptingAgent;
 use WCFLabs\AiLedger\Listeners\RecordToolInvoked;
 use WCFLabs\AiLedger\Mcp\LoggingCallTool;
 
-class AiLedgerServiceProvider extends ServiceProvider
+final class AiLedgerServiceProvider extends ServiceProvider
 {
     public function register(): void
     {

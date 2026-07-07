@@ -6,7 +6,7 @@ use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Facades\DB;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class DatabaseDriver implements StorageDriver
+final class DatabaseDriver implements StorageDriver
 {
     public function __construct(private readonly ?string $connection = null) {}
 

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Drivers\DatabaseDriver;
 
-class ToolCallController extends Controller
+final class ToolCallController extends Controller
 {
     public function __construct(private readonly StorageDriver $driver) {}
 

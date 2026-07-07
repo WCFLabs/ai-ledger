@@ -16,7 +16,7 @@ use WCFLabs\AiLedger\Listeners\RecordPromptingAgent;
  * Usage in the host application's MCP server configuration:
  *   $server->register(LoggingMcpServerToolDecorator::wrap(new MyTool()));
  */
-class LoggingMcpServerToolDecorator
+final class LoggingMcpServerToolDecorator
 {
     private function __construct() {}
 

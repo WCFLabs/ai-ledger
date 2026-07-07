@@ -10,7 +10,7 @@ use WCFLabs\AiLedger\Attributes\Tag;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Events\FilteringInvocation;
 
-class RecordPromptingAgent
+final class RecordPromptingAgent
 {
     public static ?string $currentInvocationId = null;
 

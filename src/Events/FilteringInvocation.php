@@ -2,7 +2,7 @@
 
 namespace WCFLabs\AiLedger\Events;
 
-class FilteringInvocation
+final class FilteringInvocation
 {
     public function __construct(
         public readonly string $invocationId,

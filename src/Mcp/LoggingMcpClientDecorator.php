@@ -12,7 +12,7 @@ use WCFLabs\AiLedger\Listeners\RecordPromptingAgent;
  * Wraps a laravel/mcp Client to log outbound tool calls.
  * Use via: $client = new LoggingMcpClientDecorator($client);
  */
-class LoggingMcpClientDecorator
+final class LoggingMcpClientDecorator
 {
     public function __construct(private readonly object $inner) {}
 

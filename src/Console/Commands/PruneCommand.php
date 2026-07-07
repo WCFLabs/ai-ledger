@@ -5,7 +5,7 @@ namespace WCFLabs\AiLedger\Console\Commands;
 use Illuminate\Console\Command;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class PruneCommand extends Command
+final class PruneCommand extends Command
 {
     protected $signature = 'ai-ledger:prune {--days= : Number of days of records to keep}';
 

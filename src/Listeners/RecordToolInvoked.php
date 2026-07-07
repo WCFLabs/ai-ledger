@@ -7,7 +7,7 @@ use Stringable;
 use WCFLabs\AiLedger\AiLedger;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class RecordToolInvoked
+final class RecordToolInvoked
 {
     public function handle(ToolInvoked $event): void
     {

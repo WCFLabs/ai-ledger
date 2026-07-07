@@ -4,7 +4,7 @@ namespace WCFLabs\AiLedger\Drivers;
 
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class FileDriver implements StorageDriver
+final class FileDriver implements StorageDriver
 {
     public function __construct(private readonly string $basePath) {}
 

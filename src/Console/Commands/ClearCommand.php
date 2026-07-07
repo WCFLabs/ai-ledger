@@ -5,7 +5,7 @@ namespace WCFLabs\AiLedger\Console\Commands;
 use Illuminate\Console\Command;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 
-class ClearCommand extends Command
+final class ClearCommand extends Command
 {
     protected $signature = 'ai-ledger:clear {--force : Skip confirmation}';
 

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use WCFLabs\AiLedger\AiLedger;
 
-class Authorize
+final class Authorize
 {
     public function handle(Request $request, Closure $next): Response
     {

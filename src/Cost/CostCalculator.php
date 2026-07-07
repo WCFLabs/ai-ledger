@@ -4,7 +4,7 @@ namespace WCFLabs\AiLedger\Cost;
 
 use Laravel\Ai\Responses\Data\Usage;
 
-class CostCalculator
+final class CostCalculator
 {
     public static function calculate(string $provider, string $model, Usage $usage): ?float
     {

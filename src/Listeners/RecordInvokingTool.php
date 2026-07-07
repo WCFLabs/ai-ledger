@@ -10,7 +10,7 @@ use WCFLabs\AiLedger\Attributes\Tag;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Events\FilteringToolCall;
 
-class RecordInvokingTool
+final class RecordInvokingTool
 {
     /** @var array<string, int> toolInvocationId => hrtime nanoseconds */
     private static array $startTimes = [];
