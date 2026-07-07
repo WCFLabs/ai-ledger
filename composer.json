@@ -1,0 +1,68 @@
+{
+    "name": "wcflabs/ai-ledger",
+    "description": "Telescope-like monitoring dashboard for Laravel AI SDK (laravel/ai) interactions",
+    "type": "library",
+    "keywords": ["laravel", "ai", "monitoring", "logging", "dashboard", "mcp", "llm"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Joshua Rüsweg",
+            "email": "josh@wcflabs.de"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/events": "^12.0|^13.0",
+        "illuminate/routing": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "laravel/ai": "^0.8.1"
+    },
+    "suggest": {
+        "laravel/mcp": "Required for MCP server/client tool call logging"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/mcp": "^0.5",
+        "laravel/pint": "^1.29",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "WCFLabs\\AiLedger\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WCFLabs\\AiLedger\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "WCFLabs\\AiLedger\\AiLedgerServiceProvider"
+            ],
+            "aliases": {
+                "AiLedger": "WCFLabs\\AiLedger\\Facades\\AiLedger"
+            }
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "php -d memory_limit=512M vendor/bin/phpstan analyse",
+        "test-coverage": "pest --coverage",
+        "pint": "pint",
+        "pint:check": "pint --test"
+    }
+}
