@@ -20,11 +20,11 @@
         "laravel/ai": "^0.8.1"
     },
     "suggest": {
-        "laravel/mcp": "Required for MCP server/client tool call logging"
+        "laravel/mcp": "Required (>=0.8.2) for MCP server/client tool call logging"
     },
     "require-dev": {
         "larastan/larastan": "^3.0",
-        "laravel/mcp": "^0.5",
+        "laravel/mcp": "^0.8.2",
         "laravel/pint": "^1.29",
         "orchestra/testbench": "^10.0|^11.0",
         "pestphp/pest": "^3.0|^4.0",
