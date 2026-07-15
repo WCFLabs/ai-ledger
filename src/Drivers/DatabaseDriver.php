@@ -15,6 +15,7 @@ final class DatabaseDriver implements StorageDriver
         $this->db()->table('ai_ledger_invocations')->insert(array_merge($data, [
             'invocation_id' => $invocationId,
             'tags' => isset($data['tags']) ? json_encode($data['tags']) : null,
+            'attachments' => isset($data['attachments']) ? json_encode($data['attachments']) : null,
             'created_at' => now(),
             'updated_at' => now(),
         ]));
@@ -118,6 +119,94 @@ final class DatabaseDriver implements StorageDriver
             ->first();
 
         return $record ? (array) $record : null;
+    }
+
+    public function getConversations(array $filters = [], int $perPage = 25, int $page = 1): array
+    {
+        $applyFilters = function ($query) use ($filters) {
+            $query->whereNotNull('conversation_id');
+
+            if (isset($filters['user_id']) && $filters['user_id'] !== '') {
+                $query->where('user_id', $filters['user_id']);
+            }
+            if (! empty($filters['date_from'])) {
+                $query->where('created_at', '>=', $filters['date_from']);
+            }
+            if (! empty($filters['date_to'])) {
+                $query->where('created_at', '<=', $filters['date_to']);
+            }
+
+            return $query;
+        };
+
+        $total = $applyFilters($this->db()->table('ai_ledger_invocations'))
+            ->distinct()
+            ->count('conversation_id');
+
+        $records = $applyFilters($this->db()->table('ai_ledger_invocations'))
+            ->groupBy('conversation_id')
+            ->orderByDesc('last_activity')
+            ->selectRaw('conversation_id, COUNT(*) as turns, SUM(prompt_tokens + completion_tokens) as total_tokens, SUM(estimated_cost_usd) as total_cost_usd, MIN(created_at) as started_at, MAX(created_at) as last_activity')
+            ->offset(($page - 1) * $perPage)
+            ->limit($perPage)
+            ->get()
+            ->map(fn ($r) => (array) $r)
+            ->all();
+
+        $counts = $this->attachmentCountsFor(array_column($records, 'conversation_id'));
+
+        $records = array_map(function (array $record) use ($counts): array {
+            $record['attachments_count'] = $counts[$record['conversation_id']] ?? 0;
+
+            return $record;
+        }, $records);
+
+        return [
+            'data' => $records,
+            'total' => $total,
+            'per_page' => $perPage,
+            'current_page' => $page,
+        ];
+    }
+
+    public function getInvocationsForConversation(string $conversationId): array
+    {
+        return $this->db()->table('ai_ledger_invocations')
+            ->where('conversation_id', $conversationId)
+            ->orderBy('created_at')
+            ->get()
+            ->map(fn ($r) => (array) $r)
+            ->toArray();
+    }
+
+    /**
+     * Tally the number of attachments per conversation for the given ids.
+     *
+     * @param  array<int, string>  $conversationIds
+     * @return array<string, int>
+     */
+    private function attachmentCountsFor(array $conversationIds): array
+    {
+        if ($conversationIds === []) {
+            return [];
+        }
+
+        $rows = $this->db()->table('ai_ledger_invocations')
+            ->whereIn('conversation_id', $conversationIds)
+            ->whereNotNull('attachments')
+            ->get(['conversation_id', 'attachments']);
+
+        $counts = [];
+
+        foreach ($rows as $row) {
+            $decoded = json_decode((string) $row->attachments, true);
+
+            if (is_array($decoded)) {
+                $counts[$row->conversation_id] = ($counts[$row->conversation_id] ?? 0) + count($decoded);
+            }
+        }
+
+        return $counts;
     }
 
     public function getToolCallsForInvocation(string $invocationId): array

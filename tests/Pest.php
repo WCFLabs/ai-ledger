@@ -16,13 +16,13 @@ use WCFLabs\AiLedger\Tests\TestCase;
 
 uses(TestCase::class)->in('Feature', 'Unit');
 
-function makePromptingEvent(?string $id = null, ?object $agent = null): PromptingAgent
+function makePromptingEvent(?string $id = null, ?object $agent = null, array $attachments = []): PromptingAgent
 {
     $invocationId = $id ?? (string) Str::uuid();
     $prompt = new AgentPrompt(
         $agent ?? new FakeAgent,
         'Test prompt',
-        [],
+        $attachments,
         new FakeTextProvider,
         'claude-sonnet-4-6',
     );

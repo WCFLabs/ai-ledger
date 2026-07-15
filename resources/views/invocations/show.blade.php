@@ -3,6 +3,11 @@
 @section('title', 'Invocation Detail')
 
 @section('content')
+@php
+    $attachments = is_array($invocation['attachments'] ?? null)
+        ? $invocation['attachments']
+        : (json_decode($invocation['attachments'] ?? '[]', true) ?: []);
+@endphp
 <div class="mb-6 flex items-center gap-4">
     <a href="{{ route('ai-ledger.invocations.index') }}" class="text-blue-600 hover:underline text-sm">← Invocations</a>
     <h2 class="text-2xl font-bold text-gray-900">Invocation Detail</h2>
@@ -49,6 +54,9 @@
             @endforeach
         </div>
         @endif
+        @if(count($attachments) > 0)
+        <div><span class="text-gray-500">Attachments:</span> {{ count($attachments) }}</div>
+        @endif
         <hr>
         <div><span class="text-gray-500">Created:</span> {{ \Carbon\Carbon::parse($invocation['created_at'])->format('Y-m-d H:i:s') }}</div>
         <div class="text-xs font-mono text-gray-400 break-all">{{ $invocation['invocation_id'] }}</div>
@@ -59,7 +67,7 @@
         <div class="bg-white rounded-lg shadow">
             <div class="border-b border-gray-200 flex flex-wrap">
                 @php
-                    $tabs = ['prompt' => 'Prompt', 'response' => 'Response', 'tools' => 'Tool Calls ('.count($toolCalls).')', 'citations' => 'Citations'];
+                    $tabs = ['prompt' => 'Prompt', 'response' => 'Response', 'tools' => 'Tool Calls ('.count($toolCalls).')', 'attachments' => 'Attachments ('.count($attachments).')', 'citations' => 'Citations'];
                     if (count($failovers) > 0) {
                         $tabs['failovers'] = 'Failovers ('.count($failovers).')';
                     }
@@ -123,6 +131,11 @@
                     @empty
                     <p class="text-gray-400 text-sm">No tool calls for this invocation.</p>
                     @endforelse
+                </div>
+
+                <!-- Attachments -->
+                <div x-show="tab === 'attachments'" x-cloak>
+                    @include('ai-ledger::partials.attachments', ['attachments' => $attachments])
                 </div>
 
                 <!-- Citations -->
