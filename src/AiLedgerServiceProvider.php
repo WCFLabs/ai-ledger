@@ -2,6 +2,7 @@
 
 namespace WCFLabs\AiLedger;
 
+use Composer\InstalledVersions;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Queue\Events\JobFailed;
@@ -167,7 +168,11 @@ final class AiLedgerServiceProvider extends ServiceProvider
 
     private function registerMcpIntegration(): void
     {
-        if (! class_exists(CallTool::class)) {
+        // laravel/mcp is optional. The tool-call logging hooks into internals that were
+        // reorganised in 0.7.1, so only activate for the supported version (>= 0.8.2) to
+        // avoid a fatal error against incompatible installations.
+        if (! InstalledVersions::isInstalled('laravel/mcp')
+            || version_compare((string) InstalledVersions::getVersion('laravel/mcp'), '0.8.2', '<')) {
             return;
         }
 
