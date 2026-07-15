@@ -24,6 +24,12 @@ interface StorageDriver
     /** @return array<string, mixed>|null */
     public function getInvocation(string $invocationId): ?array;
 
+    /** @return array{data: array<int, array<string, mixed>>, total: int, per_page: int, current_page: int} */
+    public function getConversations(array $filters = [], int $perPage = 25, int $page = 1): array;
+
+    /** @return array<int, array<string, mixed>> */
+    public function getInvocationsForConversation(string $conversationId): array;
+
     /** @return array<int, array<string, mixed>> */
     public function getToolCallsForInvocation(string $invocationId): array;
 

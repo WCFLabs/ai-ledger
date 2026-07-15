@@ -42,6 +42,7 @@ class TestCase extends BaseTestCase
         $app['config']->set('ai-ledger.recording', [
             'prompt_text' => true,
             'response_text' => true,
+            'attachments' => true,
             'tool_arguments' => true,
             'tool_results' => true,
             'max_prompt_length' => null,

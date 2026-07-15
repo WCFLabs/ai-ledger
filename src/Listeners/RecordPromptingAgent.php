@@ -9,6 +9,7 @@ use WCFLabs\AiLedger\AiLedger;
 use WCFLabs\AiLedger\Attributes\Tag;
 use WCFLabs\AiLedger\Contracts\StorageDriver;
 use WCFLabs\AiLedger\Events\FilteringInvocation;
+use WCFLabs\AiLedger\Support\AttachmentSummarizer;
 
 final class RecordPromptingAgent
 {
@@ -42,6 +43,9 @@ final class RecordPromptingAgent
                 : null,
             'is_streaming' => $event instanceof StreamingAgent ? 1 : 0,
             'tags' => $allTags ?: null,
+            'attachments' => config('ai-ledger.recording.attachments', true)
+                ? (AttachmentSummarizer::summarize($event->prompt->attachments) ?: null)
+                : null,
             'user_id' => auth()->id(),
             'status' => 'started',
         ];

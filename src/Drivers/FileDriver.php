@@ -100,6 +100,71 @@ final class FileDriver implements StorageDriver
         return null;
     }
 
+    public function getConversations(array $filters = [], int $perPage = 25, int $page = 1): array
+    {
+        $grouped = [];
+
+        foreach ($this->readDailyFiles('invocations', 30) as $record) {
+            $conversationId = $record['conversation_id'] ?? null;
+
+            if (! $conversationId) {
+                continue;
+            }
+
+            $tokens = ($record['prompt_tokens'] ?? 0) + ($record['completion_tokens'] ?? 0);
+            $attachments = $record['attachments'] ?? [];
+            $createdAt = $record['created_at'] ?? null;
+
+            if (! isset($grouped[$conversationId])) {
+                $grouped[$conversationId] = [
+                    'conversation_id' => $conversationId,
+                    'turns' => 0,
+                    'total_tokens' => 0,
+                    'total_cost_usd' => 0.0,
+                    'attachments_count' => 0,
+                    'started_at' => $createdAt,
+                    'last_activity' => $createdAt,
+                ];
+            }
+
+            $group = &$grouped[$conversationId];
+            $group['turns']++;
+            $group['total_tokens'] += $tokens;
+            $group['total_cost_usd'] += (float) ($record['estimated_cost_usd'] ?? 0);
+            $group['attachments_count'] += is_array($attachments) ? count($attachments) : 0;
+
+            if ($createdAt !== null && ($group['started_at'] === null || $createdAt < $group['started_at'])) {
+                $group['started_at'] = $createdAt;
+            }
+            if ($createdAt !== null && ($group['last_activity'] === null || $createdAt > $group['last_activity'])) {
+                $group['last_activity'] = $createdAt;
+            }
+
+            unset($group);
+        }
+
+        usort($grouped, fn ($a, $b) => ($b['last_activity'] ?? '') <=> ($a['last_activity'] ?? ''));
+
+        return [
+            'data' => array_slice($grouped, ($page - 1) * $perPage, $perPage),
+            'total' => count($grouped),
+            'per_page' => $perPage,
+            'current_page' => $page,
+        ];
+    }
+
+    public function getInvocationsForConversation(string $conversationId): array
+    {
+        $records = array_values(array_filter(
+            $this->readDailyFiles('invocations', 30),
+            fn ($r) => ($r['conversation_id'] ?? null) === $conversationId
+        ));
+
+        usort($records, fn ($a, $b) => ($a['created_at'] ?? '') <=> ($b['created_at'] ?? ''));
+
+        return $records;
+    }
+
     public function getToolCallsForInvocation(string $invocationId): array
     {
         return array_filter(
