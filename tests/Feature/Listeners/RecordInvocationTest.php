@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use WCFLabs\AiLedger\AiLedger;
 use WCFLabs\AiLedger\Listeners\RecordPromptingAgent;
+use WCFLabs\AiLedger\Tests\Fakes\ConversationalFakeAgent;
 use WCFLabs\AiLedger\Tests\Fakes\FakeAgent;
 use WCFLabs\AiLedger\Tests\Fakes\TaggedFakeAgent;
 
@@ -86,4 +87,70 @@ it('attaches attribute tags from #[Tag] on the agent class', function () {
 
     $tags = json_decode(DB::table('ai_ledger_invocations')->where('invocation_id', $id)->value('tags'), true);
     expect($tags)->toContain('tagged');
+});
+
+it('does not capture system prompt or messages by default', function () {
+    $id = (string) Str::uuid();
+
+    event(makePromptingEvent($id, new ConversationalFakeAgent));
+
+    $record = DB::table('ai_ledger_invocations')->where('invocation_id', $id)->first();
+    expect($record->system_prompt)->toBeNull();
+    expect($record->messages)->toBeNull();
+});
+
+it('captures the system instructions when recording.instructions is enabled', function () {
+    config()->set('ai-ledger.recording.instructions', true);
+
+    $id = (string) Str::uuid();
+    event(makePromptingEvent($id, new ConversationalFakeAgent));
+
+    expect(DB::table('ai_ledger_invocations')->where('invocation_id', $id)->value('system_prompt'))
+        ->toBe('You are a helpful assistant.');
+});
+
+it('caps the captured instructions at max_instructions_length', function () {
+    config()->set('ai-ledger.recording.instructions', true);
+    config()->set('ai-ledger.recording.max_instructions_length', 10);
+
+    $id = (string) Str::uuid();
+    event(makePromptingEvent($id, new ConversationalFakeAgent));
+
+    $stored = DB::table('ai_ledger_invocations')->where('invocation_id', $id)->value('system_prompt');
+    expect($stored)->toStartWith('You are a ');
+    expect($stored)->toContain('truncated');
+});
+
+it('serializes the conversation history when recording.messages is enabled', function () {
+    config()->set('ai-ledger.recording.messages', true);
+
+    $id = (string) Str::uuid();
+    event(makePromptingEvent($id, new ConversationalFakeAgent));
+
+    $messages = json_decode(DB::table('ai_ledger_invocations')->where('invocation_id', $id)->value('messages'), true);
+
+    expect($messages)->toBe([
+        ['role' => 'user', 'content' => 'Hello there', 'attachments' => 1],
+        ['role' => 'assistant', 'content' => 'Hi, how can I help?'],
+    ]);
+});
+
+it('omits binary attachment payloads and keeps only metadata markers', function () {
+    config()->set('ai-ledger.recording.messages', true);
+
+    $id = (string) Str::uuid();
+    event(makePromptingEvent($id, new ConversationalFakeAgent));
+
+    $raw = DB::table('ai_ledger_invocations')->where('invocation_id', $id)->value('messages');
+
+    expect($raw)->not->toContain('binary-attachment-payload');
+});
+
+it('does not capture messages for a non-conversational agent', function () {
+    config()->set('ai-ledger.recording.messages', true);
+
+    $id = (string) Str::uuid();
+    event(makePromptingEvent($id, new FakeAgent));
+
+    expect(DB::table('ai_ledger_invocations')->where('invocation_id', $id)->value('messages'))->toBeNull();
 });

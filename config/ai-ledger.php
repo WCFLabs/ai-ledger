@@ -66,6 +66,12 @@ return [
         'max_prompt_length' => null,
         'max_response_length' => null,
         'max_tool_result_length' => 5000,
+
+        // Capture the fully rendered prompt in addition to the last user turn.
+        // Disabled by default so existing installs do not grow unexpectedly.
+        'instructions' => false,
+        'messages' => false,
+        'max_instructions_length' => null,
     ],
 
     /*

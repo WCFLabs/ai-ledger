@@ -47,6 +47,9 @@ class TestCase extends BaseTestCase
             'max_prompt_length' => null,
             'max_response_length' => null,
             'max_tool_result_length' => 5000,
+            'instructions' => false,
+            'messages' => false,
+            'max_instructions_length' => null,
         ]);
         $app['config']->set('ai-ledger.pricing', [
             'anthropic' => [
