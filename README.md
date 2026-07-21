@@ -122,6 +122,9 @@ All options live in `config/ai-ledger.php`.
 | `recording.max_prompt_length` | `null` | Truncate stored prompts to this many characters (`null` = no limit). |
 | `recording.max_response_length` | `null` | Truncate stored responses to this many characters (`null` = no limit). |
 | `recording.max_tool_result_length` | `5000` | Truncate stored tool results to this many characters. |
+| `recording.instructions` | `false` | Store the agent's `instructions()` output as the invocation's `system_prompt`. Disabled by default to avoid growing existing installs. |
+| `recording.messages` | `false` | Store the serialized conversation history (`[{role, content}]`) for agents implementing `Laravel\Ai\Contracts\Conversational`. Binary/attachment payloads are dropped; only metadata markers are kept. Disabled by default. |
+| `recording.max_instructions_length` | `null` | Truncate stored instructions to this many characters (`null` = no limit). |
 | `pricing` | *(see config)* | USD-per-million-token pricing table keyed by provider and model name. |
 
 ---

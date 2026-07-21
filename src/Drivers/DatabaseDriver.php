@@ -15,6 +15,7 @@ final class DatabaseDriver implements StorageDriver
         $this->db()->table('ai_ledger_invocations')->insert(array_merge($data, [
             'invocation_id' => $invocationId,
             'tags' => isset($data['tags']) ? json_encode($data['tags']) : null,
+            'messages' => isset($data['messages']) ? json_encode($data['messages']) : null,
             'created_at' => now(),
             'updated_at' => now(),
         ]));

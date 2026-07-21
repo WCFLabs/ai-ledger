@@ -59,7 +59,14 @@
         <div class="bg-white rounded-lg shadow">
             <div class="border-b border-gray-200 flex flex-wrap">
                 @php
-                    $tabs = ['prompt' => 'Prompt', 'response' => 'Response', 'tools' => 'Tool Calls ('.count($toolCalls).')', 'citations' => 'Citations'];
+                    $tabs = ['prompt' => 'Prompt'];
+                    if (! empty($invocation['system_prompt'])) {
+                        $tabs['system'] = 'System';
+                    }
+                    if (! empty($invocation['messages'])) {
+                        $tabs['messages'] = 'Messages';
+                    }
+                    $tabs += ['response' => 'Response', 'tools' => 'Tool Calls ('.count($toolCalls).')', 'citations' => 'Citations'];
                     if (count($failovers) > 0) {
                         $tabs['failovers'] = 'Failovers ('.count($failovers).')';
                     }
@@ -80,6 +87,20 @@
                     <p class="text-gray-400 text-sm">Prompt recording is disabled.</p>
                     @endif
                 </div>
+
+                <!-- System Prompt -->
+                @if(! empty($invocation['system_prompt']))
+                <div x-show="tab === 'system'" x-cloak>
+                    <pre class="bg-gray-50 rounded p-4 text-xs font-mono overflow-auto max-h-96 whitespace-pre-wrap">{{ $invocation['system_prompt'] }}</pre>
+                </div>
+                @endif
+
+                <!-- Messages -->
+                @if(! empty($invocation['messages']))
+                <div x-show="tab === 'messages'" x-cloak>
+                    <pre class="bg-gray-50 rounded p-4 text-xs font-mono overflow-auto max-h-96 whitespace-pre-wrap">{{ json_encode(json_decode($invocation['messages']), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
+                </div>
+                @endif
 
                 <!-- Response -->
                 <div x-show="tab === 'response'" x-cloak>
